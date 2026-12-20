@@ -5,7 +5,7 @@
 (function () {
     if (!window.HabitFlow) return;
 
-    const { State, Storage, UI, Utils } = window.HabitFlow;
+    const { State, Storage, UI } = window.HabitFlow;
     const SYNC_KEY_STORAGE = 'habitflow_sync_code_v1';
 
     const FIREBASE_CONFIG = {
@@ -45,10 +45,17 @@
             btn.id = 'sync-status-btn';
             btn.type = 'button';
             btn.className = 'btn btn-secondary btn-sm';
-            btn.style.cssText = 'margin: 8px 16px 12px; width: calc(100% - 32px); justify-content: center;';
+            btn.style.cssText = 'margin: 10px 16px 12px; width: calc(100% - 32px); justify-content: center;';
             btn.textContent = this.syncCode ? 'Sync: Connected' : 'Connect Cloud Sync';
             btn.addEventListener('click', () => this.promptSyncCode());
-            sidebar.appendChild(btn);
+
+            const navLinks = sidebar.querySelector('.nav-links');
+            if (navLinks) {
+                navLinks.insertAdjacentElement('afterend', btn);
+            } else {
+                sidebar.appendChild(btn);
+            }
+            sidebar.style.paddingBottom = '92px';
         },
 
         updateButton(text) {
